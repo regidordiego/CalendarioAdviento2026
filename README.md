@@ -200,6 +200,8 @@ Los vales piden confirmación y permiten deshacer el canje; el estado digital no
 
 ## Publicación en GitHub Pages
 
+Web publicada: <https://regidordiego.github.io/CalendarioAdviento2026/>. Código fuente: <https://github.com/regidordiego/CalendarioAdviento2026>.
+
 `vite.config.js` utiliza `base: './'`, por lo que JS, CSS, fuentes e imágenes funcionan bajo la subruta del repositorio. El workflow `.github/workflows/pages.yml` instala las dependencias, ejecuta pruebas y build, y publica `dist/` en cada push a `main`. En **Settings → Pages → Build and deployment** debe estar seleccionada la fuente **GitHub Actions**. También se puede ejecutar desde la pestaña **Actions** mediante `workflow_dispatch`.
 
 La pantalla de cuenta atrás se muestra hasta las 00:00 del 1 de diciembre de 2026 en `Europe/Madrid`; a partir de entonces, aparece automáticamente el calendario. El panel de fechas simuladas solo está disponible en `npm run dev`, no en la versión publicada.
@@ -211,7 +213,7 @@ El repositorio y la web publicados son públicos. Las dos fotografías de `publi
 Genera el QR cuando exista la URL definitiva de GitHub Pages, nunca con `localhost`. Puedes usar la opción de crear QR del navegador o, opcionalmente, esta herramienta local (no es una dependencia de la web):
 
 ```bash
-npx --yes qrcode -t svg -o qr-calendario.svg "https://TU_USUARIO.github.io/TU_REPOSITORIO/"
+npx --yes qrcode -t svg -o qr-calendario.svg "https://regidordiego.github.io/CalendarioAdviento2026/"
 ```
 
-Conserva un margen blanco alrededor, imprímelo de al menos 3 cm y comprueba el QR impreso con el móvil antes de entregar la carta. No se ha generado un QR provisional para evitar que apunte a una dirección incorrecta.
+Conserva un margen blanco alrededor, imprímelo de al menos 3 cm y comprueba el QR impreso con el móvil antes de entregar la carta.
