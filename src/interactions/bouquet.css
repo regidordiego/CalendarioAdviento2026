@@ -1,0 +1,43 @@
+.scene-bouquet { width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; background: radial-gradient(ellipse at 50% 39%,#fffaf1,#efddd0 73%,#ddc3ba); }
+.scene-bouquet::backdrop { background: #321b22; }
+.scene-bouquet .close-button { position: fixed; z-index: 30; top: max(12px,env(safe-area-inset-top)); right: 12px; margin: 0; background: #fff8ebdf; }
+.scene-bouquet .dialog-content { display: flex; flex-direction: column; align-items: center; min-height: 100%; padding: 56px 15px 30px; }
+.scene-bouquet .dialog-content h2 { max-width: 15ch; margin: 4px auto 6px; font-size: clamp(39px,8vw,61px); }
+.scene-bouquet .dialog-intro { margin: 0 auto 6px; font-size: 13px; }
+.scene-bouquet .game-body { width: min(100%,480px); max-width: none; }
+.scene-bouquet .back-button { display: none; }
+.scene-bouquet:has(.bouquet-stage.is-complete) .back-button { display: block; }
+.scene-bouquet:has(.bouquet-stage.is-complete) .dialog-intro { display: none; }
+.bouquet-stage { text-align: center; }
+.bouquet-board { position: relative; isolation: isolate; width: min(100%,430px); height: clamp(365px,51dvh,470px); margin: 0 auto; overflow: visible; filter: drop-shadow(0 16px 13px #6a45463b); }
+.bouquet-paper-back { position: absolute; z-index: 0; left: 15%; right: 15%; top: 32%; height: 56%; border-radius: 14% 15% 25% 25% / 8% 8% 13% 13%; clip-path: polygon(2% 0,50% 13%,98% 0,88% 70%,73% 100%,27% 100%,12% 70%); border: 1px solid #c6aa99; background: repeating-linear-gradient(106deg,#b99f8920 0 1px,transparent 1px 6px),linear-gradient(123deg,#f8ecdf,#dcc9bb 70%,#bfa899); box-shadow: inset 0 9px 16px #80645442; }
+.bouquet-flower { position: absolute; z-index: 11; left: var(--source-x,0); top: 42%; width: min(19%,78px); height: 58%; padding: 0; border: 0; background: url("../assets/rose-stems.webp") var(--flower-position) center / 500% 100% no-repeat; cursor: pointer; touch-action: manipulation; filter: drop-shadow(1px 5px 3px #51343a5c); transform-origin: 50% 92%; transition: transform .68s cubic-bezier(.17,.75,.22,1),filter .68s; }
+.bouquet-flower:nth-of-type(3) { rotate: -6deg; }
+.bouquet-flower:nth-of-type(5) { rotate: 5deg; }
+.bouquet-flower:hover:not(.is-placed) { filter: drop-shadow(2px 10px 6px #51343a74) brightness(1.06); transform: translateY(-7px); }
+.bouquet-flower:active:not(.is-placed) { transform: translateY(2px) scale(.96); }
+.bouquet-flower.is-placed { z-index: 3; transform: translate(var(--dx),var(--dy)) rotate(var(--turn)); cursor: default; filter: drop-shadow(2px 5px 4px #51343a52); }
+.bouquet-flower:focus-visible { outline: 3px solid #742e42; outline-offset: 3px; border-radius: 50%; }
+.bouquet-paper-front { position: absolute; z-index: 8; left: 13%; right: 13%; top: 48%; height: 43%; border-radius: 11% 11% 29% 29% / 7% 7% 18% 18%; clip-path: polygon(1% 1%,48% 25%,99% 1%,88% 69%,72% 99%,28% 99%,12% 69%); background: repeating-linear-gradient(105deg,#a98c7924 0 1px,transparent 1px 7px),linear-gradient(126deg,#eadbcd,#fff4e7 42%,#d8c2b4 76%,#bca495); box-shadow: inset 0 2px 1px #fff9ed, 0 8px 10px #5d3a3e42; pointer-events: none; }
+.bouquet-paper-front::before { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0,48% 25%,37% 91%,14% 69%); background: linear-gradient(125deg,#fff9ecab,#b99a8859); box-shadow: 3px 3px 7px #775c5840; }
+.bouquet-paper-front::after { content: ""; position: absolute; inset: 0; clip-path: polygon(100% 0,48% 25%,64% 92%,87% 69%); background: linear-gradient(230deg,#fff9ec98,#9d7d7154); box-shadow: -3px 3px 7px #775c5840; }
+.bouquet-paper-front span { position: absolute; z-index: 1; top: 36%; left: 30%; width: 40%; height: 1px; background: #a88c7e4d; transform: rotate(18deg); }
+.bouquet-ribbon { position: absolute; z-index: 9; left: 39%; top: 57%; width: 22%; height: 12%; opacity: 0; transform: scaleX(.55); transition: transform .7s cubic-bezier(.2,.76,.27,1),opacity .45s; pointer-events: none; filter: drop-shadow(1px 3px 3px #4a25375e); }
+.bouquet-ribbon::before { content: ""; position: absolute; left: 33%; top: 12%; width: 34%; height: 66%; border-radius: 5px; background: linear-gradient(90deg,#5d1d32,#ad6473 42%,#5d1d32 78%); box-shadow: inset 1px 1px #d39398; }
+.bouquet-ribbon i, .bouquet-ribbon b { position: absolute; z-index: 1; top: -12%; width: 34%; height: 52%; border: 6px solid #74253a; background: linear-gradient(150deg,#b36b79,#552037); box-shadow: inset 1px 2px #d39398,2px 3px 3px #4b243a55; }
+.bouquet-ribbon i { left: 5%; border-radius: 80% 35% 65% 50%; transform: rotate(21deg); }
+.bouquet-ribbon b { right: 5%; border-radius: 35% 80% 50% 65%; transform: rotate(-21deg); }
+.bouquet-ribbon span { position: absolute; z-index: 2; top: 12%; left: 42%; width: 16%; height: 43%; border-radius: 38%; background: linear-gradient(125deg,#b46a79,#621d34 74%); box-shadow: 1px 2px 3px #32162580; }
+.bouquet-stage.is-arranging .bouquet-ribbon, .bouquet-stage.is-complete .bouquet-ribbon { opacity: 1; transform: scaleX(1); }
+.bouquet-stage.is-arranging .bouquet-board, .bouquet-stage.is-complete .bouquet-board { animation: bouquet-lift .8s .18s both; }
+@keyframes bouquet-lift { from { translate: 0 0; } to { translate: 0 -9px; } }
+.bouquet-progress { min-height: 20px; margin: -12px 0 2px; color: #72555b; font-size: 12px; letter-spacing: .06em; }
+.bouquet-complete { min-height: 44px; padding: 8px 18px; color: #682c3e; text-decoration: underline; text-underline-offset: 4px; }
+.bouquet-complete:focus-visible { outline: 2px solid #682c3e; outline-offset: 3px; }
+.bouquet-result { width: min(100%,400px); margin: 9px auto 18px; padding: 24px 18px 26px; color: #6b2d3c; border: 1px solid #bfa38c; background: repeating-linear-gradient(106deg,#b99f8920 0 1px,transparent 1px 7px),linear-gradient(115deg,#fff9ec,#ead9c8); box-shadow: inset 0 0 0 6px #fff9ec9c,4px 9px 14px #4b2d3345; transform: rotate(-1deg); animation: bouquet-note .6s ease both; }
+.bouquet-result[hidden], .bouquet-complete[hidden] { display: none; }
+.bouquet-result span { font-size: 10px; font-weight: 700; letter-spacing: .17em; }
+.bouquet-result p { max-width: 23ch; margin: 12px auto 0; font: italic 500 clamp(25px,5vw,33px)/1.12 var(--serif); }
+@keyframes bouquet-note { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@media (max-width:430px) { .scene-bouquet .dialog-content { padding-top: 62px; } .scene-bouquet .dialog-content h2 { font-size: clamp(38px,10vw,46px); } .bouquet-board { height: clamp(365px,48dvh,410px); } .bouquet-result { margin-top: 4px; } }
+@media (prefers-reduced-motion:reduce) { .scene-bouquet * { animation: none !important; transition: none !important; } }

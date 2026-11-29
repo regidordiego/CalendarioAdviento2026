@@ -1,0 +1,30 @@
+.scene-scratch-pearl { width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; background: radial-gradient(ellipse at 50% 38%,#fffaf2,#efded3 78%,#dec7bf); }
+.scene-scratch-pearl::backdrop { background: #321b21; }
+.scene-scratch-pearl .close-button { position: fixed; z-index: 20; top: max(12px, env(safe-area-inset-top)); right: 12px; margin: 0; background: #fff8ebdf; }
+.scene-scratch-pearl .dialog-content { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 61px 14px 24px; }
+.scene-scratch-pearl .dialog-content h2 { margin: 4px auto 6px; font-size: clamp(38px, 7vw, 57px); }
+.scene-scratch-pearl .dialog-intro { margin: 0 auto 10px; }
+.scene-scratch-pearl .game-body { width: min(100%, 490px); max-width: none; }
+.scene-scratch-pearl .back-button { display: none; }
+.scene-scratch-pearl:has(.pearl-stage[data-state="revealed"]) .back-button { display: block; margin-top: 4px; }
+.scene-scratch-pearl:has(.pearl-stage[data-state="revealed"]) .dialog-intro { display: none; }
+.pearl-stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.pearl-card { position: relative; width: min(100%, 430px); aspect-ratio: 1.08; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: clamp(22px,6vw,35px); color: #693948; border: 1px solid #c39195; border-radius: 4px; background: repeating-linear-gradient(96deg,#fff5e017 0 1px,transparent 1px 5px), radial-gradient(ellipse at 32% 19%,#fff0e9,#e8c9ce 75%,#d8b0ba); box-shadow: inset 0 0 0 6px #fae7e66b, inset 0 2px 2px #fffafa, inset -4px -5px 9px #a77e8a5e, 3px 9px 2px #b88d917c, 9px 20px 22px #50303955; transform: rotate(-1.2deg); animation: pearl-arrive .65s cubic-bezier(.18,.7,.21,1) both; }
+.pearl-card::before { content: ""; position: absolute; inset: 11px; border: 1px solid #fff4ecd9; border-radius: 2px; pointer-events: none; }
+.pearl-card::after { content: ""; position: absolute; inset: 17px; border: 1px solid #b8898b66; pointer-events: none; }
+@keyframes pearl-arrive { from { opacity: 0; transform: translateY(15px) rotate(-.5deg) scale(.98); } to { opacity: 1; transform: translateY(0) rotate(-1.2deg) scale(1); } }
+.pearl-folio, .pearl-card-foot { z-index: 1; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-align: center; }
+.pearl-card-foot { font-size: 9px; letter-spacing: .14em; }
+.pearl-inner { z-index: 1; width: 100%; flex: 1; display: grid; place-items: center; }
+.pearl-scratch { position: relative; width: min(100%, 355px); aspect-ratio: 1.6; border-radius: 50%; overflow: hidden; border: 1px solid #b88d8b; background: linear-gradient(145deg,#f9e7df,#fffaf0 52%,#f0d8d2); box-shadow: inset 1px 3px 8px #ab7f865e, 0 2px 2px #fff6e9b5, 0 5px 11px #a87e8761; }
+.pearl-scratch::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1px solid #fff8e7a3; pointer-events: none; }
+.pearl-under { position: absolute; inset: 8px 17px; display: grid; place-items: center; text-align: center; font: italic 600 clamp(21px,5vw,30px)/1.03 var(--serif); color: #6b2335; }
+.pearl-scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.pearl-scratch canvas:focus-visible { outline: 3px solid #6b2335; outline-offset: -6px; }
+.pearl-stage[data-state="revealed"] .pearl-scratch canvas { opacity: 0; pointer-events: none; transition: opacity .48s ease; }
+.pearl-status { min-height: 24px; max-width: 30ch; margin: 0; color: #6d3b49; text-align: center; font: italic 21px/1.1 var(--serif); }
+.pearl-actions { display: flex; justify-content: center; gap: 10px; }
+.pearl-actions .text-button { min-height: 44px; }
+.pearl-actions [hidden] { display: none; }
+@media (max-width: 380px) { .pearl-card { aspect-ratio: 1; padding: 21px; } .pearl-under { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .pearl-card { animation: none; } .pearl-stage[data-state="revealed"] .pearl-scratch canvas { transition: none; } }

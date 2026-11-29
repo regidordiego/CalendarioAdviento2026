@@ -1,0 +1,160 @@
+.game-dialog .dialog-content {
+  padding-inline: clamp(18px, 5vw, 40px);
+}
+.game-dialog .dialog-intro { max-width: 36ch; margin-inline: auto; }
+.game-dialog .back-button { margin-top: 8px; }
+.game-body { max-width: 340px; margin: 0 auto; }
+.scratch-surface canvas:focus-visible { outline: 3px solid var(--wine); outline-offset: 5px; }
+.game-body .primary-button { min-height: 44px; margin-top: 12px; }
+.game-body em { font-family: var(--serif); font-size: 28px; }
+.scratch-surface {
+  position: relative;
+  aspect-ratio: 8/5;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--wine);
+  box-shadow: 0 7px 16px #50233419;
+}
+.scratch-surface:has(.scratch-photo) { aspect-ratio: 4/5; }
+.scratch-under:has(.scratch-photo) { inset: 0; border: 0; display: block; }
+.scratch-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 39%; }
+.scratch-surface canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.scratch-under {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  color: var(--cream);
+  border: 1px solid #c6a56b88;
+}
+.scratch-under .icon { width: 40px; height: 40px; color: var(--gold); }
+.scratch-caption {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+/* The interaction takes place on a linen mat, with the object as its focal point. */
+.scene-envelope, .scene-unwrap {
+  width: min(660px, calc(100% - 22px)); border: 1px solid #baa58e;
+  background: linear-gradient(130deg,#f5eadcdc,#ebded0f1 60%,#ddcdbef1),url("../assets/linen.webp") center/cover;
+  box-shadow: inset 0 0 0 6px #faf2e740, 0 26px 90px #25101890;
+}
+.scene-envelope::backdrop, .scene-unwrap::backdrop {
+  background: radial-gradient(ellipse at 50% 40%,#785b4edb,#302129ef); backdrop-filter: blur(12px);
+}
+.scene-envelope .dialog-content, .scene-unwrap .dialog-content { padding: 32px clamp(16px,5vw,44px) 21px; }
+.scene-envelope .back-button, .scene-unwrap .back-button { display: none; }
+.scene-envelope .dialog-content h2, .scene-unwrap .dialog-content h2 { margin: 6px auto 9px; font-size: clamp(37px,6vw,58px); }
+.scene-envelope .dialog-intro, .scene-unwrap .dialog-intro { margin-bottom: 6px; }
+.scene-envelope .game-body, .scene-unwrap .game-body { max-width: 420px; }
+.wrap-stage, .letter-stage { position: relative; width: 100%; margin: auto; isolation: isolate; }
+.wrap-stage { aspect-ratio: 360/235; }
+.wrap-grip { position: absolute; top: 18%; left: 30%; width: 39%; height: 34%; cursor: grab; touch-action: none; }
+.wrap-grip:active { cursor: grabbing; }
+.parcel-object { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(3px 9px 5px #372b263b); }
+.parcel-lid, .wrap-ribbon { transform-box: fill-box; transform-origin: center; }
+.wrap-ribbon { cursor: grab; touch-action: none; user-select: none; transform: translateX(var(--pull,0px)); }
+.wrap-ribbon:active { cursor: grabbing; }
+.wrap-stage:not([data-state="closed"]) .wrap-ribbon {
+  transform: translate(36px,-19px) rotate(19deg) scaleX(1.25);
+  opacity: 0; transition: transform .43s var(--lift),opacity .38s ease-in;
+}
+.parcel-lid { transition: transform .68s .17s var(--lift); }
+.wrap-stage:not([data-state="closed"]) .parcel-lid { transform: translate(-12px,-36px) rotate(-10deg); }
+.wrap-stage[data-state="open"] .parcel-lid { transform: translate(-18px,-43px) rotate(-13deg); }
+.letter-stage { aspect-ratio: 380/242; perspective: 850px; }
+.game-envelope {
+  position: absolute; width: 80%; height: 62%; bottom: 8%; left: 10%;
+  background: #5c2639 url("../assets/wine-paper.webp") center/cover;
+  box-shadow: inset 0 2px 3px #340f1f99, 1px 2px 1px #4d2635, 4px 13px 15px -5px #4e352f65;
+  transform: rotate(-5deg); transition: transform .85s var(--lift),box-shadow .85s;
+}
+.game-sheet {
+  position: absolute; inset: 3% 4% 5%; padding: 14px;
+  background: linear-gradient(115deg,#ede0c7,#fff8e9 38%,#eddfc7);
+  border: 4px solid #f8efdf; outline: 1px solid #bca786; outline-offset: -9px;
+  color: #754653; transform-origin: bottom; transform: scaleY(.92);
+  transition: transform .58s .43s var(--lift);
+}
+.game-sheet em { font: italic 32px var(--serif); }
+.game-pocket, .game-flap { position: absolute; inset: 0; pointer-events: none; }
+.game-pocket {
+  background: linear-gradient(30deg,#491525aa 49.5%,#c7797499 50%,transparent 50.7%),linear-gradient(150deg,#ab616077,transparent 75%),url("../assets/wine-paper.webp") center/cover;
+  clip-path: polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);
+}
+.game-flap {
+  background: linear-gradient(155deg,#a86b6455,#682a4266),url("../assets/wine-paper.webp") center/cover;
+  clip-path: polygon(0 0,100% 0,52% 63%,49% 63%);
+  transform-origin: top; transition: transform .52s .12s var(--lift);
+}
+.game-seal {
+  position: absolute; left: 42%; top: 40%; width: 17%; aspect-ratio: 1.08; min-width: 44px;
+  border: 0; padding: 0; border-radius: 49% 52% 47% 50%;
+  background: #792632 url("../assets/heart-seal.webp") center/cover;
+  box-shadow: 1px 3px 3px #340d20a3; transition: opacity .22s,transform .25s var(--lift);
+}
+.game-seal:hover { transform: translateY(-1px) rotate(-3deg); }
+.unsealed .game-seal { opacity: 0; transform: translate(5px,-8px) rotate(14deg); }
+.unsealed .game-envelope { transform: rotate(-2deg) translateY(8px); }
+.unsealed .game-flap { transform: rotateX(171deg); animation: flap-behind .01s .39s forwards; }
+@keyframes flap-behind { to { z-index: -1; } }
+.unsealed .game-sheet { transform: translateY(-48%) rotate(2deg) scaleY(1); }
+@media(max-width:480px) {
+  .scene-envelope, .scene-unwrap {
+    width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; border: none;
+  }
+  .scene-envelope .dialog-content, .scene-unwrap .dialog-content {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: calc(100dvh - 2px); padding: 62px 22px 32px;
+  }
+  .scene-envelope .game-body, .scene-unwrap .game-body { width: 100%; }
+  .scene-envelope .close-button, .scene-unwrap .close-button { top: max(12px,env(safe-area-inset-top)); }
+  .letter-stage { aspect-ratio: 355/245; }
+}
+
+.quiz-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  text-align: start;
+}
+.quiz-card legend { padding: 0 7px; color: var(--wine); font: 23px/1.15 var(--serif); }
+.quiz-card button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  margin-top: 6px;
+  text-align: start;
+  font-size: 13px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.quiz-card button:enabled:hover { background: #f2e2df; }
+.quiz-feedback { font-size: 13px; color: var(--wine); }
+.quiz-feedback:not(:empty) { margin: 10px 0; }
+.revealed-envelope > summary {
+  cursor: pointer;
+  color: var(--wine);
+  font: italic 21px var(--serif);
+  padding: 12px;
+  min-height: 44px;
+  border-block: 1px solid var(--line);
+}
+.revealed-envelope[open] .folded-label,
+.revealed-envelope:not([open]) .unfolded-label { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .game-body *, .game-body *::after { transition: none !important; animation: none !important; }
+}

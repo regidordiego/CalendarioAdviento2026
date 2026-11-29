@@ -1,0 +1,179 @@
+.scene-luck-machine {
+  width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0;
+  border: 0; border-radius: 0;
+  background: radial-gradient(ellipse at 50% 34%, #fffaf0, #ecdbcd 70%, #d8bcae);
+}
+.scene-luck-machine::backdrop { background: #321b21; }
+.scene-luck-machine .close-button {
+  position: fixed; z-index: 20; top: max(12px, env(safe-area-inset-top)); right: 12px;
+  margin: 0; background: #fff8ebdf;
+}
+.scene-luck-machine .dialog-content {
+  min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 64px 15px 25px;
+}
+.scene-luck-machine .dialog-content h2 { max-width: 16ch; margin: 5px auto 6px; font-size: clamp(39px, 7vw, 61px); }
+.scene-luck-machine .dialog-intro { margin: 0 auto 4px; }
+.scene-luck-machine .game-body { width: min(100%, 480px); max-width: none; }
+.scene-luck-machine .back-button { display: none; }
+.scene-luck-machine:has(.luck-stage[data-state="revealed"]) .back-button { display: block; margin-top: 5px; }
+.scene-luck-machine:has(.luck-stage[data-state="revealed"]) .dialog-intro { display: none; }
+.luck-stage {
+  position: relative; width: 100%; height: clamp(390px, 57dvh, 500px);
+  margin: auto; isolation: isolate; overflow: hidden;
+  --cell: clamp(64px, 19vw, 93px);
+}
+.luck-stage::before {
+  content: ""; position: absolute; left: 9%; right: 8%; bottom: 8%; height: 7%; border-radius: 50%;
+  background: #42232a45; filter: blur(12px); transform: scaleX(.8);
+  transition: transform .5s, opacity .5s;
+}
+.luck-stage[data-state="revealed"]::before { transform: scaleX(1); opacity: .6; }
+.luck-machine {
+  position: absolute; z-index: 4; left: 6%; top: 8%; width: 77%; height: 66%;
+  border-radius: 32px 32px 18px 18px;
+  border: 7px solid #9b764f;
+  background:
+    radial-gradient(ellipse at 24% 3%, #f4bbac7d, transparent 40%),
+    linear-gradient(94deg, #421724, #a44b58 13%, #75283b 40%, #5c1d30 75%, #b26769 91%, #4c1728);
+  box-shadow: inset 2px 2px 2px #f0cf9c, inset -6px -4px 13px #270b1c9c,
+    inset 0 0 0 4px #e0b37f7a, 3px 7px 0 #634831, 5px 18px 16px #42232967;
+  transform-origin: center bottom;
+  animation: luck-entrance .7s cubic-bezier(.19,.8,.24,1) both;
+}
+.luck-machine::before {
+  content: ""; position: absolute; inset: 8px 10px; border-radius: 23px 23px 10px 10px;
+  border: 1px solid #f1c88b8c; pointer-events: none;
+}
+.luck-machine::after {
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: 6%; height: 6px;
+  border-radius: 50%; background: #f1c58d29; filter: blur(4px);
+}
+@keyframes luck-entrance {
+  from { opacity: 0; transform: translateY(17px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.luck-machine-inset {
+  position: absolute; left: 12%; right: 12%; top: 8%; height: 14%; display: grid; place-items: center;
+  color: #f1d8af; border: 1px solid #d2a77599; border-radius: 40px;
+  box-shadow: inset 0 2px 6px #3c1425b8, 0 1px #f8c98b78;
+  font: 500 clamp(10px, 2.1vw, 14px)/1 var(--serif); letter-spacing: .17em;
+  text-shadow: 0 1px 2px #3d1020;
+}
+.luck-reels {
+  position: absolute; z-index: 2; left: 8%; right: 8%; top: 29%; height: var(--cell);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+  padding: 3px; border-radius: 10px;
+  background: linear-gradient(#6e4d3c, #e0b77c 22%, #8b644b 85%, #e9c895);
+  box-shadow: 0 0 0 2px #c89e6d, inset 0 2px 3px #2e1523, 0 5px 9px #30121f87;
+  transition: box-shadow .55s ease;
+}
+.luck-stage[data-state="winning"] .luck-reels,
+.luck-stage[data-state="ticketDispensing"] .luck-reels,
+.luck-stage[data-state="revealed"] .luck-reels {
+  box-shadow: 0 0 0 2px #dfb782, 0 0 19px #f5d5a394, inset 0 2px 3px #2e1523;
+}
+.luck-reel {
+  height: calc(var(--cell) - 6px); min-width: 0; overflow: hidden;
+  border-inline: 1px solid #a78666; background: #f7ecd8;
+  box-shadow: inset 4px 0 8px #b7a18e70, inset -4px 0 8px #9a826e70;
+}
+.luck-reel-track {
+  transform: translateY(calc(var(--start) * -1 * (var(--cell) - 6px)));
+  will-change: transform;
+}
+.luck-stage[data-state="idle"] .luck-reel-track { transition: none; }
+.luck-reel:nth-child(1) .luck-reel-track { transition: transform 1.72s cubic-bezier(.08,.62,.15,1); }
+.luck-reel:nth-child(2) .luck-reel-track { transition: transform 2.03s cubic-bezier(.09,.58,.17,1) .12s; }
+.luck-reel:nth-child(3) .luck-reel-track { transition: transform 2.31s cubic-bezier(.1,.55,.2,1) .25s; }
+.luck-stage:not([data-state="idle"]):not([data-state="leverPulling"]) .luck-reel-track {
+  transform: translateY(calc(-1 * var(--stop, 0) * (var(--cell) - 6px)));
+}
+.luck-reel-cell { height: calc(var(--cell) - 6px); display: grid; place-items: center; }
+.luck-symbol { width: min(72%, 65px); height: min(72%, 65px); filter: drop-shadow(0 3px 2px #5d3e3d36); }
+.luck-reel-glass {
+  position: absolute; z-index: 3; left: 8%; right: 8%; top: 29%; height: var(--cell);
+  pointer-events: none; border-radius: 9px;
+  background: linear-gradient(108deg, #fffdf17a 0 7%, transparent 18% 65%, #fffdf249 80%, transparent 87%),
+    linear-gradient(#522b2a28, transparent 27% 74%, #4b2c2b30);
+  box-shadow: inset 0 3px 8px #4c2a2b46, inset 0 -4px 6px #56312637;
+}
+.luck-machine-crest {
+  position: absolute; left: 44%; top: 69%; width: 12%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 33% 28%, #f7dfac, #ac7a4a 58%, #533825 85%);
+  box-shadow: inset 0 0 0 3px #e6bb7f, 0 2px 4px #2d1420a8;
+}
+.luck-slot {
+  position: absolute; z-index: 6; left: 19%; right: 19%; bottom: 7%; height: 12px;
+  border-radius: 9px; background: linear-gradient(#26151a, #64353a 45%, #1c0e14);
+  border: 2px solid #c39866; box-shadow: inset 0 2px 4px #160a0f, 0 2px 1px #e8bb81;
+}
+.luck-lever {
+  position: absolute; z-index: 5; right: 2%; top: 21%; width: 15%; height: 35%;
+  transform: translateY(var(--lever-pull, 0px)); cursor: grab; touch-action: none;
+  transition: transform .34s cubic-bezier(.19,.7,.28,1);
+}
+.luck-stage[data-state="leverPulling"] .luck-lever,
+.luck-stage[data-state="leverPullingAgain"] .luck-lever { transition: none; cursor: grabbing; }
+.luck-lever-knob {
+  position: absolute; z-index: 2; left: 18%; top: 0; width: 63%; aspect-ratio: 1;
+  border-radius: 50%; border: 3px solid #e1bb88;
+  background: radial-gradient(circle at 30% 24%, #d67b7b, #8b3043 48%, #491523 80%);
+  box-shadow: inset -4px -5px 7px #34101faa, 2px 4px 6px #3d1d27a1;
+}
+.luck-lever-shaft {
+  position: absolute; left: 46%; top: 28%; width: 9%; height: 63%; border-radius: 4px;
+  background: linear-gradient(90deg, #795b43, #f0d1a2 48%, #896b4c);
+  box-shadow: 2px 2px 3px #4b2c2b65;
+}
+.luck-lever-socket {
+  position: absolute; left: 25%; bottom: 0; width: 52%; aspect-ratio: 1; border-radius: 50%;
+  border: 3px solid #e4bd87;
+  background: radial-gradient(circle, #5a2734, #ad7c55 65%, #66432f);
+  box-shadow: 2px 4px 5px #2d15207d;
+}
+.luck-ticket {
+  user-select: none;
+  -webkit-user-select: none;
+  position: absolute; z-index: 3; left: 50%; top: 55%; width: 59%; height: 38%;
+  padding: 12px 16px; border: 1px solid #c9ac87;
+  background: linear-gradient(115deg, #fff7e9, #edddc7 80%, #e4ccb1);
+  box-shadow: inset 0 0 0 5px #fff9ef, inset 0 0 0 7px #b99570, 2px 8px 10px #3c252a5c;
+  color: var(--wine); text-align: center; cursor: grab; touch-action: none;
+  transform: translate(-50%, -50%) translateY(-115px); opacity: 0; pointer-events: none;
+  transition: transform .8s cubic-bezier(.19,.8,.24,1), opacity .25s;
+}
+.luck-ticket::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 8px;
+  background: radial-gradient(circle at 5px 0, transparent 4px, #efe0cb 4.5px) 0 0/12px 8px repeat-x;
+}
+.luck-stage[data-state="ticketDispensing"] .luck-ticket {
+  transform: translate(-50%, -50%) translateY(var(--ticket-pull, 64px)); opacity: 1; pointer-events: auto;
+}
+.luck-stage[data-state="revealed"] .luck-ticket {
+  z-index: 8; top: 47%; width: min(78%, 335px); height: 44%;
+  transform: translate(-50%, -50%) rotate(-2deg); opacity: 1; pointer-events: auto; cursor: default;
+  box-shadow: inset 0 0 0 6px #fff9ef, inset 0 0 0 8px #bd9b75, 6px 14px 17px #321b2559;
+}
+.luck-ticket-head { display: block; font-size: 10px; letter-spacing: .2em; }
+.luck-ticket-copy {
+  display: block; margin: 19px auto 0; max-width: 18ch;
+  font: 500 clamp(25px, 5.5vw, 37px)/1.06 var(--serif);
+  opacity: 0;
+}
+.luck-stage[data-state="revealed"] .luck-ticket-copy { opacity: 1; }
+.luck-ticket-grip { position: absolute; bottom: 12px; left: 0; right: 0; font-size: 9px; letter-spacing: .15em; }
+.luck-stage[data-state="revealed"] .luck-ticket-grip { display: none; }
+.luck-status { min-height: 23px; margin: -1px auto 0; color: var(--wine); text-align: center; font-size: 12px; }
+.luck-actions { display: flex; justify-content: center; }
+.luck-actions .text-button { min-height: 44px; padding: 7px 18px; color: var(--wine); text-decoration: underline; text-underline-offset: 4px; }
+@media(max-width:480px) {
+  .scene-luck-machine .dialog-content { justify-content: flex-start; padding-top: 64px; }
+  .scene-luck-machine .dialog-content h2 { font-size: clamp(39px, 10vw, 47px); }
+  .luck-stage { height: min(55dvh, 465px); min-height: 390px; }
+  .luck-machine { left: 5%; width: 78%; }
+  .luck-lever { right: 1%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scene-luck-machine * { animation: none !important; transition: none !important; }
+}

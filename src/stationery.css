@@ -1,0 +1,135 @@
+/* The cover is a printed photograph with a second, rose-coloured sheet beneath it. */
+:root {
+  --cream: #f9f4eb;
+  --paper: #f2e8d9;
+  --muted: #715a5c;
+  --lift: cubic-bezier(.19,.8,.24,1);
+}
+.welcome {
+  max-width: 1220px;
+  min-height: 0;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1fr);
+  gap: clamp(30px, 5vw, 82px);
+  padding: clamp(54px, 6.8vw, 98px) 44px clamp(60px, 6vw, 86px);
+  overflow: visible;
+}
+.hero-copy { padding: 0; }
+.hero-copy .eyebrow { color: #704b41; letter-spacing: .19em; }
+.hero-copy .eyebrow > span { width: 42px; background: #a37e50; }
+.hero-copy h1 { font-size: clamp(62px, 5.6vw, 82px); letter-spacing: -.048em; line-height: .97; }
+.hero-copy h1 em { color: #873f50; }
+.hero-copy .welcome-intro { max-width: 37ch; font-size: 14px; line-height: 1.85; margin-top: 24px; }
+.discover-button {
+  border-radius: 2px; border: 1px solid #5e2033;
+  background: linear-gradient(115deg, #843c4b, #682536 70%);
+  box-shadow: inset 0 1px #e7b3bc55, 0 3px 0 #471421, 0 7px 15px #4e25381c;
+}
+.hero-signature { color: #785952; margin-top: 24px; }
+.hero-signature .icon { display: none; }
+.hero-signature::before { content: ""; width: 26px; height: 1px; background: #baa98b; }
+.cover-print {
+  margin: 0 9px 0 0; position: relative; isolation: isolate; padding: 9px;
+  background: #fffbf3; transform: rotate(2deg);
+  box-shadow: 0 2px 3px #452c252d, 2px 15px 27px -12px #43271f77;
+}
+.cover-print::before {
+  content: ""; position: absolute; z-index: -1; inset: 9px -5px -5px 6px;
+  background: #dac2b6; border: 1px solid #ba9e8f; transform: rotate(-5deg);
+  box-shadow: 0 4px 11px #48302529;
+}
+.cover-still { display: block; width: 100%; height: auto; aspect-ratio: 1.13; object-fit: cover; border: 1px solid #69463738; }
+.cover-print .keepsake-photo {
+  inset: auto 5% 4% auto; width: 35%; height: 42%; padding: 4px 4px 16px; background: #fff7e9;
+  border: 0; box-shadow: 0 4px 14px #311d1977; transform: rotate(6deg);
+}
+.calendar-section { padding-top: 24px; }
+.calendar-heading {
+  display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 14px;
+  margin: 0 0 22px; border-top: 1px solid #cebeaa; padding-top: 23px; text-align: left;
+}
+.calendar-heading .eyebrow { color: #80614d; font-size: 9px; letter-spacing: .22em; margin: 0 0 2px; }
+.calendar-heading h2 { color: var(--wine); font: 500 clamp(31px, 3.1vw, 47px)/1.1 var(--serif); letter-spacing: -.036em; margin: 0; }
+.progress-folio { text-align: right; color: #66363d; }
+.folio-count { font: 500 32px/.94 var(--serif); letter-spacing: -.045em; font-variant-numeric: lining-nums tabular-nums; }
+.folio-count i { font-weight: 400; color: #ab8e70; margin-inline: .14em; }
+.progress-folio small { font-size: 10px; letter-spacing: .045em; }
+.folio-meter { grid-column: 1/-1; display: grid; grid-template-columns: repeat(24,1fr); gap: 4px; margin-top: 17px; }
+.folio-meter i { height: 3px; background: #ddcfbe; box-shadow: inset 0 1px #cdbda5; }
+.folio-meter .filled { background: #83404d; box-shadow: inset 0 1px #955663; }
+.door {
+  box-shadow: inset 1px 1px 1px #fff6dc66, inset -1px -2px 1px #6d463630, 1px 3px 0 -1px #c9bba6, 2px 6px 10px -5px #55392e5e;
+  transform-origin: center bottom;
+}
+.door-border { box-shadow: inset 0 1px #fff7df77, 0 1px #fff7df55; }
+.door-0, .door-finale { background: linear-gradient(#63283775,#64223475), url("./assets/wine-paper.webp") center/cover; }
+.door-1 { background: repeating-linear-gradient(92deg,#f7ecd9 0 4px,#eee1ca 5px,#f7ecd9 6px); }
+.door-5 { background-image: repeating-linear-gradient(90deg,transparent 0 9px,#ffe6df16 10px,transparent 12px),linear-gradient(110deg,#913f50,#6b2b3e); }
+.door-number { text-shadow: 0 1px 0 #fffae944, 0 -1px #44252f26; }
+.door-ornament {
+  display: block; width: 20px; height: 13px; background: linear-gradient(100deg,#a8875e,#e0c99e 40%,#a48255 90%);
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%); opacity: .88;
+}
+.door-0 .door-ornament, .door-4 .door-ornament, .door-finale .door-ornament {
+  visibility: visible; width: 26px; height: 25px; clip-path: none; border-radius: 49% 52% 46% 48%;
+  background: url("./assets/heart-seal.webp") center/cover;
+  box-shadow: 0 1px 2px #38111b8c;
+}
+.door.available.door-today { outline: 2px solid #a17b47; outline-offset: 3px; }
+.door.available:active, .door.opened:active { transform: translateY(2px) rotateX(3deg); }
+.door.opened { box-shadow: inset 0 1px 4px #65442c33, 0 1px #fff8ed; }
+.site-footer .text-button { padding: 10px; margin-top: 6px; }
+.gift-dialog { border-radius: 3px; }
+.gift-dialog::backdrop { background: #2d151ed1; backdrop-filter: blur(9px); }
+.reward-scene {
+  background: linear-gradient(109deg,#e5d7c22e,transparent 25%,#fffdfa80 68%,#b6a58526),var(--cream);
+  border: 5px solid #f4eadb; outline: 1px solid #d6c4af; outline-offset: -11px;
+  box-shadow: 3px 4px 0 #d2bdae, 6px 7px 0 #aa8b78, 5px 24px 75px #230d1b80;
+}
+.reward-letter .dialog-content { padding-block: 62px 34px; }
+.reward-letter .dialog-intro { font: 400 clamp(23px,4vw,31px)/1.35 var(--serif); color: #604448; }
+.reward-letter .letter-paper { text-align: left; }
+.parcel-tag {
+  display: inline-grid; place-items: center; position: relative; background: linear-gradient(100deg,#e4cba4,#f7e7cb);
+  padding: 13px 24px 11px 34px; color: #674637; transform: rotate(-5deg); border: 1px solid #bca281;
+  box-shadow: 1px 4px 6px #41271222; font: italic 26px var(--serif);
+}
+.parcel-tag::before { content: ""; width: 6px; height: 6px; position: absolute; left: 13px; top: 45%; border: 2px solid #b79a6a; border-radius: 50%; background: #8c7158; }
+.photo-frame { position: relative; background: #fffaf0; padding: 10px 10px 23px; box-shadow: 1px 2px #d2c3ad, 3px 9px 17px #53382c29; }
+.photo-frame::before { content: ""; position: absolute; z-index: 1; top: -4px; left: 34%; width: 32%; height: 15px; background: #d6bf8f99; transform: rotate(-3deg); }
+.photo-strip { padding-block: 15px; }
+.photo-strip .photo-frame:nth-child(even) { transform: rotate(1.3deg); }
+.reward-physical .photo-frame { width: min(100%, 310px); margin: 25px auto 18px; }
+.reward-physical .photo-frame img { width: 100%; max-height: 390px; object-fit: cover; object-position: center 37%; }
+.anniversary-teaser {
+  position: relative; isolation: isolate; padding: 32px clamp(18px,4vw,60px);
+  color: #fff5e3; background: linear-gradient(100deg,#461827c9,#622637a3),url("./assets/wine-paper.webp") center/cover;
+  border: 4px double #c6a982; box-shadow: 2px 5px 0 -2px #b69b78, 3px 14px 24px -10px #50263355;
+}
+.anniversary-teaser .secret-number { color: #efd4aa; font-style: italic; }
+.anniversary-teaser h3, .anniversary-teaser p { color: #fff5e3; }
+.anniversary-teaser .primary-button { background: #f4e6d3; color: #552637; border-color: #d1b38d; }
+.anniversary-teaser [aria-disabled="true"] { opacity: .88; }
+.paper-shower span { width: 4px; height: 8px; border-radius: 1px; background: linear-gradient(110deg,#cba576,#f0dcb7); }
+@media(max-width:760px) {
+  .welcome { max-width: 560px; grid-template-columns: 1fr; gap: 33px; padding: 37px 23px 39px; }
+  .hero-copy { text-align: left; }
+  .hero-copy .eyebrow, .hero-signature { justify-content: flex-start; }
+  .hero-copy .eyebrow { margin-bottom: 15px; font-size: 9px; }
+  .hero-copy .eyebrow > span { display: inline-block; width: 25px; }
+  .hero-copy h1 { font-size: clamp(43px, 10.7vw, 63px); }
+  .hero-copy .welcome-intro { margin: 16px 0 0; font-size: 13px; }
+  .discover-button { width: auto; min-width: 0; margin-top: 18px; }
+  .hero-signature { margin-top: 12px; }
+  .cover-print { margin: 0 5px; padding: 6px; }
+  .cover-still { aspect-ratio: 1.58; object-position: 50% 57%; }
+  .calendar-heading { padding-top: 15px; margin-bottom: 14px; }
+  .folio-count { font-size: 26px; }
+  .calendar-heading h2 { font-size: clamp(26px, 7vw, 38px); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .reward-scene .dialog-content { animation: paper-reveal .56s var(--lift) both; }
+  @keyframes paper-reveal { from { opacity: 0; transform: translateY(16px) rotateX(-4deg); } to { opacity: 1; transform: none; } }
+  .cover-print { animation: print-settle .85s var(--lift) both; }
+  @keyframes print-settle { from { transform: translateY(12px) rotate(3deg); } to { transform: rotate(2deg); } }
+}
+

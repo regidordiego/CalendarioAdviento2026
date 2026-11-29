@@ -1,0 +1,173 @@
+.first-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 34% 20%, #fff9e7c4, transparent 62%),
+    linear-gradient(145deg, #e6d5c2, #f6ead9 58%, #cbb39f);
+  overflow: auto;
+}
+.first-dialog::backdrop { background: #3a1824; }
+.first-dialog .dialog-content {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 20px 27px;
+}
+.first-dialog .dialog-content > .eyebrow,
+.first-dialog .dialog-content > h2,
+.first-dialog .dialog-intro,
+.first-dialog .back-button { display: none; }
+.first-dialog .close-button { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; margin: 0; background: #fff8eccc; }
+.first-scene { width: min(100%, 650px); text-align: center; }
+.first-object {
+  position: relative;
+  height: min(62dvh, 490px);
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  isolation: isolate;
+}
+.first-object::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(78%, 450px);
+  height: 42px;
+  bottom: 6%;
+  border-radius: 50%;
+  background: #361d1c72;
+  filter: blur(20px);
+  transform: rotate(-3deg);
+}
+.first-envelope {
+  position: relative;
+  width: min(94%, 520px);
+  aspect-ratio: 1.47;
+  transform: rotate(-4deg);
+  transform-style: preserve-3d;
+  filter: drop-shadow(2px 15px 12px #3d211e72);
+}
+.first-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: #4a1728 url("../assets/wine-paper.webp") center/cover;
+  border: 1px solid #522234;
+  box-shadow: inset 0 0 35px #2c071568;
+}
+.first-lining {
+  position: absolute;
+  inset: 2% 2% 4%;
+  background: repeating-linear-gradient(40deg, #f1d9b0 0 2px, #d8aa8799 3px 4px, #f2debc 6px 9px);
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  opacity: .78;
+}
+.first-sheet {
+  position: absolute;
+  z-index: 2;
+  left: 6%;
+  top: 5%;
+  width: 88%;
+  height: 91%;
+  padding: 8%;
+  background: linear-gradient(115deg, #e7d8bf, #fff7e7 43%, #eadbc6);
+  border: 5px solid #f8efdf;
+  box-shadow: 1px 4px 9px #32172265, inset 0 0 18px #b8997133;
+  transform: translateY(0) scale(.94);
+  transition: transform .83s cubic-bezier(.17,.78,.25,1), box-shadow .8s;
+}
+.first-sheet-border { width: 100%; height: 100%; border: 1px solid #b99a73a6; }
+.first-flap, .first-pocket { position: absolute; inset: 0; pointer-events: none; }
+.first-flap {
+  z-index: 5;
+  background: linear-gradient(153deg, #a0505b45, #40112142), url("../assets/wine-paper.webp") center/cover;
+  clip-path: polygon(0 0, 100% 0, 50% 66%);
+  transform-origin: 50% 0;
+  backface-visibility: hidden;
+  transition: transform .64s cubic-bezier(.22,.67,.26,1), filter .64s;
+}
+.first-pocket {
+  z-index: 4;
+  background: linear-gradient(24deg, #3b1020ab, #6f283975 49%, #9b526477 50%, #47213122 79%), url("../assets/wine-paper.webp") center/cover;
+  clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+  box-shadow: inset 0 -8px 20px #20040d52;
+}
+.first-seal {
+  position: absolute;
+  z-index: 6;
+  width: clamp(58px, 16%, 82px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 64%;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 48%;
+  background: #7d2632 url("../assets/heart-seal.webp") center/cover;
+  box-shadow: 2px 4px 5px #270715a8;
+  transition: transform .27s cubic-bezier(.21,.78,.27,1), opacity .27s, filter .27s;
+}
+.first-seal:hover { transform: translate(-50%, -52%) scale(1.04); }
+.first-seal:focus-visible { outline: 3px solid #e7c18e; outline-offset: 5px; }
+.first-instruction { color: #572b34; font: italic clamp(25px,5vw,35px)/1.1 var(--serif); margin: 10px 0 6px; }
+.first-scene[data-stage="unsealed"] .first-seal,
+.first-scene[data-stage="open"] .first-seal,
+.first-scene[data-stage="drawn"] .first-seal {
+  opacity: 0;
+  transform: translate(-25%, -85%) rotate(18deg) scale(.75);
+}
+.first-scene[data-stage="open"] .first-flap,
+.first-scene[data-stage="drawn"] .first-flap {
+  transform: rotateX(178deg);
+  filter: brightness(.76);
+}
+.first-scene[data-stage="open"] .first-flap { animation: first-flap-behind .01s .62s forwards; }
+.first-scene[data-stage="drawn"] .first-flap { z-index: 1; }
+@keyframes first-flap-behind { to { z-index: 1; } }
+.first-scene[data-stage="drawn"] .first-sheet {
+  z-index: 7;
+  transform: translateY(-43%) scale(1.03);
+  box-shadow: 1px 13px 28px #28131e70;
+}
+.first-reading .dialog-content { padding: 62px 18px 30px; }
+.first-letter {
+  width: min(100%, 550px);
+  min-height: min(78dvh, 710px);
+  margin: auto;
+  padding: 12px;
+  background: linear-gradient(120deg,#eadcc5,#fff8e9 36%,#ecdec9);
+  box-shadow: 3px 5px 0 #dfcfb9, 8px 19px 40px #3a1d214a;
+  color: #5a3139;
+}
+.first-letter-inner { min-height: inherit; border: 1px solid #c7ac8d; padding: clamp(24px,6vw,55px); display: flex; flex-direction: column; align-items: stretch; }
+.first-letter-kicker { font-size: 10px; font-weight: 600; letter-spacing: .22em; }
+.first-letter h3 { font: 400 clamp(42px,8vw,65px)/1 var(--serif); margin: 24px 0 20px; }
+.first-letter h3 em { color: #8d4853; font-weight: 400; }
+.first-letter-message, .first-letter-personal { max-width: 37ch; font-size: 14px; line-height: 1.85; white-space: pre-line; }
+.first-letter-personal { margin-top: 0; font-family: var(--serif); font-size: clamp(20px,4.5vw,24px); line-height: 1.4; text-align: left; }
+.first-letter-personal p { margin: 0 0 1em; }
+.first-reading .dialog-content > .eyebrow, .first-reading .dialog-content > h2, .first-reading .dialog-intro { display: none; }
+.first-reading .back-button { display: inline-block; }
+@media (max-width: 600px) {
+  .first-object { min-height: 290px; height: min(55dvh, 420px); }
+  .first-envelope { width: 99%; }
+  .first-instruction { max-width: 18ch; margin-inline: auto; }
+  .first-letter { min-height: 66dvh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .first-scene[data-stage="closed"] .first-envelope { animation: first-arrive .8s cubic-bezier(.18,.8,.24,1) both; }
+  .first-reading .first-letter { animation: first-read .65s cubic-bezier(.18,.8,.24,1) both; }
+  @keyframes first-arrive { from { opacity: 0; transform: translateY(25px) rotate(-6deg) scale(.96); } to { opacity: 1; transform: rotate(-4deg); } }
+  @keyframes first-read { from { opacity: 0; transform: translateY(20px) scale(.96); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .first-scene *, .first-reading * { animation: none !important; transition: none !important; }
+}

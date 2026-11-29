@@ -1,0 +1,41 @@
+.welcome {
+  display: block;
+  max-width: 900px;
+  padding: clamp(48px, 7vw, 88px) 24px clamp(30px, 4vw, 42px);
+  text-align: center;
+}
+.welcome .hero-copy { max-width: 760px; margin: auto; text-align: center; }
+.welcome .hero-copy .eyebrow { justify-content: center; margin-bottom: 24px; }
+.welcome .hero-copy .eyebrow > span { display: none; }
+.welcome .hero-copy h1 { font-size: clamp(48px, 7vw, 82px); text-align: center; }
+.welcome .hero-copy .welcome-intro { max-width: 46ch; margin: 24px auto 0; text-align: center; }
+.welcome .discover-button { display: flex; width: max-content; max-width: 100%; margin: 27px auto 0; }
+.welcome .hero-signature { justify-content: center; margin: 20px auto 0; }
+.welcome .hero-signature::before,
+.welcome .hero-signature::after { content: ""; width: 26px; height: 1px; background: #baa98b; }
+.calendar-heading { column-gap: clamp(24px,5vw,76px); padding-bottom: 15px; margin-bottom: 30px; }
+.progress-plate {
+  min-width: 365px;
+  grid-template-columns: auto minmax(150px,1fr);
+  gap: 23px;
+  padding: 16px 25px;
+}
+.folio-count { font-size: clamp(39px,3.5vw,49px); }
+.progress-folio small { margin-top: 8px; font-size: 9px; }
+.folio-meter { height: 13px; }
+@media(max-width:760px) {
+  .welcome { max-width: 570px; padding: 43px 23px 32px; }
+  .welcome .hero-copy .eyebrow { margin-bottom: 21px; }
+  .welcome .hero-copy h1 { font-size: clamp(42px, 10.4vw, 60px); }
+  .welcome .hero-copy .welcome-intro { max-width: 39ch; margin-top: 20px; }
+  .calendar-heading { grid-template-columns: 1fr; justify-items: center; gap: 19px; }
+  .calendar-heading > div:first-child { text-align: center; }
+  .progress-plate { min-width: 0; width: min(100%,330px); grid-template-columns: auto minmax(0,1fr); gap: 14px; padding: 13px 20px 15px; }
+  .folio-count { font-size: 43px; }
+  .folio-meter { height: 11px; }
+}
+@media(max-width:400px) {
+  .welcome { padding-inline: 18px; }
+  .calendar-heading { gap: 16px; }
+  .progress-plate { width: min(100%,310px); padding-inline: 16px; }
+}

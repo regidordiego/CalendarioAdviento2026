@@ -1,0 +1,88 @@
+.scene-bubbles, .bubble-reward {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 48% 35%, #fffaf2, transparent 64%),
+    linear-gradient(140deg, #e4d1ca, #f6ece2 58%, #d9c1b9);
+}
+.scene-bubbles::backdrop, .bubble-reward::backdrop { background: #421d2c; }
+.scene-bubbles .close-button, .bubble-reward .close-button {
+  position: fixed; top: max(12px,env(safe-area-inset-top)); right: 12px;
+  margin: 0; background: #fff9edc7;
+}
+.scene-bubbles .dialog-content, .bubble-reward .dialog-content {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100%; padding: 62px 18px 28px;
+}
+.scene-bubbles .dialog-content h2 { font-size: clamp(42px,8vw,65px); max-width: 11ch; margin: 4px auto 10px; }
+.scene-bubbles .dialog-intro { font-size: 13px; margin-bottom: 12px; }
+.scene-bubbles .game-body { width: min(100%,430px); max-width: none; }
+.serum-tray {
+  padding: 11px;
+  background: linear-gradient(135deg,#fff9ef,#d7c3b5);
+  border: 1px solid #c5aaa3;
+  border-radius: 24px;
+  box-shadow: 0 4px 0 #c3aca1, 0 15px 24px #68404932, inset 0 2px #fffaf1;
+}
+.serum-tray-inner {
+  position: relative;
+  height: clamp(300px,44dvh,390px);
+  overflow: hidden;
+  border-radius: 17px;
+  border: 1px solid #d6c0bb;
+  background: radial-gradient(ellipse at 50% 40%,#fffdfa,#efe1da 73%,#e2cbc4);
+  box-shadow: inset 0 3px 12px #997f7e27;
+}
+.serum-drop {
+  position: absolute; left: var(--x); top: var(--y);
+  width: var(--size); height: var(--size);
+  padding: 0; border: 1px solid #fffaf5bd; border-radius: 47% 53% 51% 49% / 51% 46% 54% 49%;
+  background:
+    radial-gradient(ellipse 17% 12% at 28% 21%,#fffefa 5%,#fffefa00 90%),
+    radial-gradient(ellipse at 40% 36%,#fffaf3b7 5%,#e7c7d189 47%,#c993a36e 79%,#d9aebb9e 96%);
+  box-shadow: inset -8px -11px 16px #a6708170, inset 5px 7px 13px #ffffffbb, 3px 8px 11px #7b55604c;
+  transform: rotate(-9deg);
+  transition: transform .25s cubic-bezier(.2,.75,.25,1), opacity .45s ease, filter .3s;
+  touch-action: manipulation;
+}
+.serum-drop:nth-child(even) { border-radius: 52% 48% 45% 55% / 46% 53% 47% 54%; transform: rotate(13deg); }
+.serum-drop:hover { filter: brightness(1.05); transform: scale(1.06); }
+.serum-drop.pressed { transform: scale(.84); }
+.serum-drop.burst { transform: scale(1.3); opacity: 0; pointer-events: none; }
+.serum-splash {
+  position: absolute; width: 32px; height: 32px; margin: -16px;
+  border: 1px solid #fffdf4; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 9px #fffaf42a, 0 0 16px #fffdf6c9;
+  animation: serum-ripple .5s ease-out both;
+}
+.serum-drop.burst::after {
+  content: ""; position: absolute; inset: -9px; border: 1px solid #fff8ef; border-radius: 50%;
+  box-shadow: 0 0 14px #fffdf6c9;
+  animation: serum-ripple .48s ease-out both;
+}
+@keyframes serum-ripple { from { opacity: .9; transform: scale(.5); } to { opacity: 0; transform: scale(1.4); } }
+.serum-progress { font-size: 11px; letter-spacing: .07em; color: #71565b; margin: 15px auto 0; }
+.scene-bubbles .back-button { display: none; }
+.scene-bubbles-eighteen .serum-tray { background: linear-gradient(135deg,#fff9ef,#e2c7cb 62%,#d7afbd); border-color: #c8a6ae; }
+.scene-bubbles-eighteen .serum-tray-inner { background: radial-gradient(ellipse at 42% 31%,#fffcf6,#f4e5e6 70%,#dfc5cb); }
+.scene-bubbles-eighteen .serum-drop { background: radial-gradient(ellipse 17% 12% at 28% 21%,#fffefa 5%,#fffefa00 90%),radial-gradient(ellipse at 39% 32%,#fffaf5e8 5%,#f0dce4bd 49%,#d2aabb91 82%,#f6e6e5c9 98%); box-shadow: inset -8px -11px 16px #ae789279,inset 5px 7px 13px #fffdf2c9,3px 8px 11px #7b55604c; }
+.serum-reveal { display: block; min-height: 44px; margin: 6px auto 0; padding: 7px 16px; color: #6b2335; text-decoration: underline; text-underline-offset: 4px; }
+.serum-reveal:focus-visible { outline: 2px solid #6b2335; outline-offset: 3px; }
+.bubble-reward .dialog-content { width: min(100%,520px); margin-inline: auto; }
+.bubble-reward .dialog-content h2 { font-size: clamp(43px,8vw,62px); }
+.bubble-reward .dialog-intro { font: 400 clamp(25px,5vw,35px)/1.28 var(--serif); color: #693844; max-width: 23ch; }
+.bubble-reward .parcel-tag { margin: 25px auto 20px; }
+.bubble-reward .gift-note:empty { display: none; }
+@media(max-width:480px) {
+  .serum-tray-inner { height: min(44dvh,355px); }
+  .serum-drop { width: calc(var(--size) * .86); height: calc(var(--size) * .86); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scene-bubbles *, .bubble-reward * { animation: none !important; transition: none !important; }
+  .serum-drop.burst { opacity: 0; }
+}

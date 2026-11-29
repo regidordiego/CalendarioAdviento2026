@@ -1,0 +1,20 @@
+export const labels = {
+  close: "Cerrar sorpresa",
+  back: "Volver al calendario",
+  opened: "Abierta",
+  available: "Para ti",
+  locked: "Aún es un secreto",
+  progress: "sorpresas descubiertas",
+  photoPlaceholder: "Nuestra fotografía",
+  redeem: "Marcar como canjeado",
+  redeemed: "Un momento disfrutado",
+  redeemConfirm: "¿Habéis disfrutado ya de este vale?",
+  confirm: "Sí, marcar como canjeado",
+  cancel: "Todavía no",
+  undo: "Deshacer canje",
+  voucherNote: "Sin caducidad. Para cuando estemos juntos.",
+  voucherPhysical: "Tu vale en papel sigue siendo válido, siempre.",
+  storageWarning:
+    "Este navegador no permite guardar el progreso. Puedes seguir disfrutando del calendario, pero no se recordará al cerrar.",
+  footer: "Continuará mañana… no hagas trampas. ❤️",
+};
